@@ -1,15 +1,19 @@
 import { test, expect } from '@playwright/test';
 
-test('playwright test: End to End scenario', async ({page})=> //annonimous function means function not having any name
+
+test.only('playwright test: PassTheNote: Screenshot Testing', async ({page})=> //annonimous function means function not having any name
 {
+   test.setTimeout(30000);
+   page.setDefaultTimeout(10000);
+   page.setDefaultNavigationTimeout(10000);
    const products= page.locator('[data-testid*="product"]');
    const productTitle= page.locator('[data-testid*="product"] h3');
    const email="tester@passthenote.com";
-   const productName='Bluetooth Headphones';
+   const productName1='Bluetooth Headphones';
    const productName2='Desk Lamp LED';
    await page.goto("https://www.passthenote.com/auth/login");
    console.log(await page.title());
-   await expect(page).toHaveTitle("PassTheNote – Learn Test Automation Without Building Apps | Free Practice Site");
+   await expect(page).toHaveTitle("PassTheNote – Learn Test Automation Without Building Apps | Free Practice Site", {timeout: 10000});
 
    /*await page.locator('#email').fill(email);
    await page.locator("[type='password']").fill('Tester@123');
@@ -27,7 +31,7 @@ await page.getByText('Applications', { exact: false }).hover();
 
 await page.getByText('E-Commerce', { exact: false }).click();
 
-   await expect(page).toHaveURL("https://www.passthenote.com/app/products",{ timeout: 10000 });
+   await expect(page).toHaveURL("https://www.passthenote.com/app/products",{ timeout: 1000 });
 
    await page.waitForLoadState('networkidle');
    await productTitle.first().waitFor(); //-it will not work because of multiple elements
@@ -38,7 +42,7 @@ await page.getByText('E-Commerce', { exact: false }).click();
    for(let i=0;i<count;++i)
    {
       const text = await productTitle.nth(i).textContent();
-      if(text === productName || text === productName2)
+      if(text === productName1 || text === productName2)
       {
          console.log('product item is matched');
          await products.nth(i).locator("text=Add to Cart").click();
@@ -53,35 +57,14 @@ await page.getByText('E-Commerce', { exact: false }).click();
    }
    await page.reload(); //due to empty cart page need to refresh
    await page.getByText('Cart', { exact: true }).nth(0).click();
+   await page.waitForLoadState('networkidle');
    await page.locator('[data-testid="ptn-cart-item"]').first().waitFor(); 
+   page.screenshot({path: 'screenshots/screenshotCartItems.png'})
+   
    //isVisible() -this method not support wait, so explicitly added wait here
    //only first element is checking loaded or not as all elements are laoded at a time
    const bool=await page.locator('h3:has-text("Bluetooth Headphones")').isVisible();
+   page.locator('h3:has-text("Bluetooth Headphones")').screenshot({path: 'screenshots/screenshotonlyCartItem.png'});
    expect(bool).toBeTruthy();
-  /* await page.locator('button:has-text("Proceed to Checkout")').click();
-   await page.locator('#email').fill('a123@a.com');
-   await page.locator('#phone').fill('+33123456789');
-   await page.locator('select#country').selectOption('France');
-   await page.locator('#addressLine1').fill('test adr1');
-   await page.locator('#addressLine2').fill('test adr2');
-   await page.locator('#city').fill('paris'); 
-   await page.locator('#state').fill('abcd');
-   await page.locator('#postalCode').fill('70123');
-   await page.locator('button:has-text("Place Order")').click();
-   //await expect(await page.locator('h3:has-text("Order placed successfully!")')).toBeVisible();
-   //await page.pause(); 
-   const rows=await page.locator('tbody tr');
-   await expect(rows.first()).toBeVisible();
-   console.log("row count="+await rows.count());
-   const rowcount=await rows.count();
-    
-   for(let i=1;i<rowcount;++i)
-   {
-      const orderid=await rows.nth(i).locator('button').textContent();
-      const proce=
-      console.log("orderid="+orderid);
-   }
-   //await page.pause();
-   //await rows.first().locator('button').click();*/
-   
+  
 });

@@ -1,0 +1,19 @@
+PassTheNote – Learn Test Automation Without Building Apps | Free Practice Site
+[
+  'Bluetooth Headphones',
+  'Desk Lamp LED',
+  'Desk Mat',
+  'Gaming Mouse',
+  'Laptop Stand',
+  'Mechanical Keyboard',
+  'Microphone USB',
+  'Monitor 27"',
+  'Power Bank 20000mAh',
+  'USB-C Cable',
+  'Wireless Charger',
+  'Wireless Mouse'
+]
+product item is matched
+product 1 is added to cart
+product item is matched
+product 2 is added to cart
